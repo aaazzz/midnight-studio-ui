@@ -54,6 +54,51 @@ rounded-md bg-[var(--color-accent-muted)] px-1.5 py-0.5 text-[10px] font-bold te
 - Expandable sections: `animate-slide-down`
 - Transitions: `transition-all duration-200` on interactive elements
 
+### Page Composition (Layout Templates)
+
+Use layout components from `components/ui/layouts/` for consistent page structure:
+
+**List Page** (`ListPageLayout`):
+```
+PageHeader (title + description + actions)
+  → Filter bar (Input + Select in bordered container)
+  → Item count
+  → Table or card list
+```
+- No max-width constraint — full width
+- Filters wrapped in `rounded-xl border bg-surface-1 px-4 py-3`
+- See `examples/list-page.tsx`
+
+**Detail Page** (`DetailPageLayout`):
+```
+Breadcrumb (link + /)
+  → Title (font-mono, accent color) + subtitle + description
+  → Actions (right-aligned buttons)
+  → Meta card (3-column grid with labels)
+  → Content sections (space-y-6)
+  → Footer (timestamps)
+```
+- `mx-auto max-w-2xl`
+- Meta labels: `text-[11px] uppercase tracking-wider tertiary`
+- See `examples/detail-page.tsx`
+
+**Form Page** (`FormPageLayout`):
+```
+PageHeader (title + description)
+  → Single Card (p-6) containing all form fields
+  → Fields: space-y-5
+  → Two-column rows: grid grid-cols-2 gap-4
+  → Actions at bottom: Button primary + Button ghost
+```
+- `mx-auto max-w-2xl`
+- Labels above inputs with `mt-1.5` gap
+- See `examples/form-page.tsx`
+
+**General rules**:
+- Always add `animate-fade-in-up` on the outermost container
+- Stagger children with `stagger-1`, `stagger-2` etc.
+- Section headings: `text-[13px] font-semibold text-primary` with `mb-2` or `mb-3`
+
 ### Don'ts
 - No left vertical colored accent lines on cards or list rows
 - No generic fonts (Inter, Roboto, Arial)

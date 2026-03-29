@@ -12,3 +12,8 @@ export { PageHeader } from "./page-header";
 export { EmptyState } from "./empty-state";
 export { StatusDot, type StatusDotVariant } from "./status-dot";
 export { Spinner } from "./spinner";
+export { ListPageLayout } from "./layouts/list-page-layout";
+export { DetailPageLayout } from "./layouts/detail-page-layout";
+export { FormPageLayout } from "./layouts/form-page-layout";
+export { SidebarLayout, SidebarUser } from "./layouts/sidebar-layout";
+export type { SidebarNavItem, SidebarNavGroup } from "./layouts/sidebar-layout";
