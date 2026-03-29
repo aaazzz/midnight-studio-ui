@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Midnight Studio Color System ─────────────────── */
+
+  /* Surfaces — 5 levels of depth */
+  --color-surface-0: #0b0c12;
+  --color-surface-1: #111219;
+  --color-surface-2: #181921;
+  --color-surface-3: #1f2029;
+  --color-surface-4: #262731;
+
+  /* Borders */
+  --color-border: rgba(255, 255, 255, 0.07);
+  --color-border-strong: rgba(255, 255, 255, 0.12);
+
+  /* Text — 3 levels of emphasis */
+  --color-text-primary: #f0f0f3;
+  --color-text-secondary: #9394a1;
+  --color-text-tertiary: #5f6070;
+
+  /* Accent — teal */
+  --color-accent: #49BCBD;
+  --color-accent-hover: #6ad4d5;
+  --color-accent-muted: rgba(73, 188, 189, 0.12);
+
+  /* Semantic */
+  --color-success: #14b8a6;
+  --color-success-muted: rgba(20, 184, 166, 0.12);
+  --color-warning: #f59e0b;
+  --color-warning-muted: rgba(245, 158, 11, 0.12);
+  --color-danger: #f43f5e;
+  --color-danger-muted: rgba(244, 63, 94, 0.12);
+  --color-info: #3b82f6;
+  --color-info-muted: rgba(59, 130, 246, 0.12);
+
+  /* ── Typography ───────────────────────────────────── */
+  --font-sans: "Outfit", "Noto Sans JP", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+
+  /* ── Shadows ──────────────────────────────────────── */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-elevated: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-glow-accent: 0 0 20px rgba(73, 188, 189, 0.2);
+
+  /* ── Animation ────────────────────────────────────── */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Base ─────────────────────────────────────────── */
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-surface-0);
+  color: var(--color-text-primary);
+  font-feature-settings: "ss01", "ss02", "cv01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ambient glow */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(73, 188, 189, 0.015) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(20, 184, 166, 0.01) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Scrollbar ────────────────────────────────────── */
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.18); }
+
+/* ── Selection ────────────────────────────────────── */
+
+::selection {
+  background: rgba(73, 188, 189, 0.3);
+  color: #fff;
+}
+
+/* ── Focus ────────────────────────────────────────── */
+
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ── Animations ───────────────────────────────────── */
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-4px); max-height: 0; }
+  to { opacity: 1; transform: translateY(0); max-height: 1000px; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in-up { animation: fade-in-up 0.5s var(--ease-out-expo) both; }
+.animate-fade-in { animation: fade-in 0.4s ease both; }
+.animate-slide-down { animation: slide-down 0.3s var(--ease-out-expo) both; }
+
+.stagger-1 { animation-delay: 50ms; }
+.stagger-2 { animation-delay: 100ms; }
+.stagger-3 { animation-delay: 150ms; }
+.stagger-4 { animation-delay: 200ms; }
+.stagger-5 { animation-delay: 250ms; }
+.stagger-6 { animation-delay: 300ms; }
+
+/* ── Utilities ────────────────────────────────────── */
+
+.glass {
+  background: rgba(17, 18, 25, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+select option {
+  background: var(--color-surface-2);
+  color: var(--color-text-primary);
+}

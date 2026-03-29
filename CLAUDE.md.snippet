@@ -1,0 +1,62 @@
+# UI Design System: Midnight Studio
+
+## Setup
+- Stack: Next.js (App Router) + Tailwind CSS v4
+- Copy `globals.css` from midnight-studio-kit into `app/globals.css`
+- Add Google Fonts link to `app/layout.tsx`:
+  ```html
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  ```
+
+## Design Rules
+
+### Theme
+- Dark mode only. No light theme.
+- Surfaces: 5 depth levels (`surface-0` darkest → `surface-4` lightest)
+- Accent: teal `#49BCBD` — used sparingly for interactive elements and highlights
+- All colors via CSS variables: `var(--color-*)`. Never hardcode hex in components.
+
+### Typography
+- Fonts: Outfit (body/headings), JetBrains Mono (code/data/event names), Noto Sans JP (Japanese)
+- Size scale: `text-[11px]` labels/badges, `text-[12px]` secondary text, `text-[13px]` body text
+- Headings: `text-2xl font-semibold tracking-tight` for page titles
+- Monospace for: event names, property names, code, IDs, technical values
+
+### Spacing & Radius
+- Card padding: `p-5` or `p-6`
+- Input padding: `px-3 py-2`
+- Gap between sections: `mb-6`
+- Gap within groups: `gap-2` or `gap-2.5`
+- Border radius: `rounded-lg` (inputs/buttons), `rounded-xl` (cards), `rounded-2xl` (hero sections)
+
+### Components
+
+**Cards**: Always use `rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-1)]`
+
+**Badges/Tags**: Small, bold, muted background:
+```
+rounded-md bg-[var(--color-accent-muted)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--color-accent)]
+```
+
+**Tables**: Wrapped in card container. Headers are uppercase, tracking-wider, tertiary color, `text-[11px]`.
+
+**Buttons (primary)**: `rounded-lg bg-[var(--color-accent)] px-4 py-2 text-[13px] font-semibold text-white shadow-[var(--shadow-glow-accent)]`
+
+**Buttons (secondary)**: `rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-surface-2)] px-4 py-2 text-[13px] font-medium text-[var(--color-text-secondary)]`
+
+**Tab switcher**: Contained in `rounded-xl border bg-[var(--color-surface-1)] p-1`, active tab gets `bg-[var(--color-surface-3)] shadow-[var(--shadow-card)]`
+
+**Inputs**: `rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-surface-3)] px-3 py-2 text-[13px]` with `focus:border-[var(--color-accent)]`
+
+### Animation
+- Page content: `animate-fade-in-up` class on main containers
+- Lists: `stagger-1` through `stagger-6` on children, or dynamic `style={{ animationDelay }}`
+- Expandable sections: `animate-slide-down`
+- Transitions: `transition-all duration-200` on interactive elements
+
+### Don'ts
+- No left vertical colored accent lines on cards or list rows
+- No generic fonts (Inter, Roboto, Arial)
+- No full-opacity semantic colors for backgrounds — always use `*-muted` variants
+- No heavy glassmorphism on content areas
+- No emojis unless user requests them
