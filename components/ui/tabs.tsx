@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, type HTMLAttributes, type ButtonHTMLAttributes } from "react";
+import { createContext, useContext, type HTMLAttributes, type ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
 type TabsContextValue = {
